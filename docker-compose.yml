@@ -1,0 +1,17 @@
+# docker-compose.yml (for local development/testing only)
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - .:/app
+    environment:
+      # Replace with your actual bot token, username, and admin ID for local testing
+      TELEGRAM_BOT_TOKEN: "YOUR_BOT_TOKEN_HERE"
+      TELEGRAM_BOT_USERNAME: "YOUR_BOT_USERNAME_HERE"
+      TELEGRAM_ADMIN_CHAT_ID: "YOUR_ADMIN_CHAT_ID_HERE"
